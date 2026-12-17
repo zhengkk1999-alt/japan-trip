@@ -111,7 +111,7 @@ a{color:inherit}
 .seg label span{display:block;border-radius:10px;padding:9px 6px}
 .seg input{position:absolute;opacity:0;pointer-events:none}
 
-.strip{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding:2px 16px 4px;scroll-padding-inline:16px}
+.strip{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding:9px 16px 4px;scroll-padding-inline:16px}
 .strip::-webkit-scrollbar{display:none}
 .pill{position:relative;flex:0 0 58px;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:8px 2px 7px;text-align:center}
 .pill .d{display:block;font-size:10px;font-weight:700;color:var(--ink2);letter-spacing:.06em}
@@ -119,7 +119,7 @@ a{color:inherit}
 .pill .e{display:block;font-size:18px;line-height:1.3}
 .pill.on{background:var(--ink);border-color:var(--ink);color:var(--paper)}
 .pill.on .d{color:inherit;opacity:.7}
-.pill.today::after{content:"今天";position:absolute;top:-7px;left:50%;transform:translateX(-50%);background:var(--sakura);color:var(--on-accent);font-size:9.5px;font-weight:800;border-radius:6px;padding:0 5px;line-height:15px}
+.pill.today::after{content:"今天";position:absolute;top:-7px;left:50%;transform:translateX(-50%);background:var(--sakura);color:var(--on-accent);font-size:9.5px;font-weight:800;border-radius:6px;padding:0 5px;line-height:15px;white-space:nowrap}
 .pill .seal{position:absolute;right:3px;top:3px;width:9px;height:9px;border-radius:50%;background:var(--shu)}
 
 .sign{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;text-align:center}
@@ -386,9 +386,10 @@ body.ro .rw{display:none!important}
       <div class="card">
         <div class="h"><h2>这趟旅行的小贴士</h2></div>
         <ul class="tips">
-          <li><b>交通卡：</b>ICOCA 和 Suica 在大阪、京都、奈良、神户都能刷，iPhone 可以直接加到钱包里，坐车、便利店都方便。</li>
+          <li><b>交通卡：</b>ICOCA 和 Suica 在大阪、京都、奈良都能刷，iPhone 可以直接加到钱包里，坐车、便利店都方便。</li>
           <li><b>12/25 还没订住处：</b>第二天 08:00 起飞，建议住关西机场岛上或临空城，05:30 前到 T2。</li>
-          <li><b>京都两晚住四条：</b>去伏见稻荷、清水寺坐京阪，去岚山坐阪急，都在酒店附近上车。</li><li><b>有马温泉：</b>公共浴场可以自带毛巾，人多时先去「銀の湯」。</li>
+          <li><b>京都两晚住四条：</b>去伏见稻荷坐京阪，去岚山坐阪急，都在酒店附近上车。</li>
+          <li><b>12/21 是大阪往返京都：</b>当晚还住大阪，12/22 才带行李搬去京都。</li>
           <li><b>退税：</b>日本免税制度在 2026 年 11 月起改为先付税、离境时退税，购物时出示护照并保留收据，出发前查一下最新办理方式。</li>
           <li><b>取现：</b>7-Eleven 的 ATM 支持多数境外银行卡，24 小时可用。</li>
           <li><b>平安夜：</b>12/24 的餐厅和灯饰附近人很多，晚餐一定提前订位。</li>
@@ -462,7 +463,7 @@ body.ro .rw{display:none!important}
 <div class="toast" id="toast" hidden role="status"></div>
 
 <script>
-const PLANS = {"K":[{"date":"12/17","week":"周四","city":"大阪","title":"抵达日本 · 道顿堀夜游","emoji":"🌃","area":"难波 / 道顿堀","stay":0,"ev":[["17:10","抵达关西国际机场 T2","入境、提取行李；预留约80–110分钟","交通","关西国际机场第二航站楼"],["18:50","机场 → 难波","T2接驳巴士到Aeroplaza；南海电铁到难波约45–55分钟，再按住处给的路线过去","交通","南海难波站"],["20:00","入住 東方レンジデンスEbisu","16:00 后可入住，住到 12/22 11:00 退房","住宿","東方レンジデンスEbisu 大阪"],["20:45","道顿堀晚餐＋拍照","章鱼烧、大阪烧、固力果广告牌、法善寺横丁","美食","道顿堀"]]},{"date":"12/18","week":"周五","city":"大阪","title":"大阪城 · 梅田 · 冬季灯饰","emoji":"🏯","area":"大阪城 / 梅田 / 中之岛","stay":0,"ev":[["09:30","早餐出发","地铁前往大阪城区域","交通","大阪城公园"],["10:15","大阪城公园＋天守阁","城堡、公园慢慢散步","景点","大阪城天守阁"],["12:30","午餐","附近大阪烧或日式定食","美食","大阪城公园 附近 餐厅"],["14:00","梅田购物","LUCUA、Grand Front Osaka","购物","Grand Front Osaka"],["18:00","中之岛灯饰约会","以当年官方实际灯光活动和开放时间为准","约会","中之岛公园"],["19:30","梅田晚餐","可以选居酒屋或烧肉","美食","梅田 烧肉"]]},{"date":"12/19","week":"周六","city":"奈良","title":"奈良小鹿 · 东大寺","emoji":"🦌","area":"奈良公园 / 奈良町","stay":0,"ev":[["09:00","近铁大阪难波 → 奈良","近铁约40–50分钟；周六人多，早点出发","交通","近铁奈良站"],["10:00","奈良公园喂小鹿","请只喂专用鹿仙贝；注意野生鹿行为","景点","奈良公园"],["12:00","釜饭或荞麦面午餐","周末热门餐厅可能排队","美食","奈良公园 釜饭"],["13:30","东大寺大佛殿","经典寺院参观","景点","东大寺 奈良"],["15:00","奈良町咖啡与伴手礼","散步休息","购物","奈良町"],["17:00","乘近铁返回大阪","晚餐可在难波解决","交通","近铁奈良站"]]},{"date":"12/20","week":"周日","city":"神户","title":"有马温泉 · 神户港夜景","emoji":"♨️","area":"有马温泉 / 三宫 / 神户港","stay":0,"ev":[["09:00","大阪 → 有马温泉","梅田有直达巴士（约1小时）；或阪急到三宫，再换巴士（约30分钟）","交通","有馬温泉"],["10:15","有马温泉泡汤","公共浴场「金の湯」「銀の湯」，可以自带毛巾","约会","金の湯 有馬温泉"],["12:00","温泉街午餐＋散步","炭酸煎饼、温泉街小店","美食","有馬温泉 湯本坂"],["14:00","有马温泉 → 三宫","巴士约30分钟","交通","三宮駅"],["14:45","北野异人馆街","坡道多，慢慢逛洋房和咖啡店","景点","北野異人館街"],["16:30","南京町","中华街小吃","美食","南京町 神戸"],["18:00","神户牛晚餐","热门店建议提前预约","美食","神戸牛 三宮"],["19:30","美利坚公园看港口夜景","神户港塔和海边灯光；之后坐阪急或阪神回大阪","约会","メリケンパーク"]]},{"date":"12/21","week":"周一","city":"大阪","title":"新世界 · 通天阁 · 阿倍野夜景","emoji":"🗼","area":"新世界 / 天王寺 / 阿倍野","stay":0,"ev":[["10:00","睡个懒觉，慢慢出门","前几天走得多，今天轻松一点","休息","東方レンジデンスEbisu 大阪"],["11:00","新世界＋通天阁","复古街区，可以上通天阁看看","景点","通天閣"],["12:30","新世界串炸午餐","酱汁不能二次蘸","美食","新世界 串カツ"],["14:00","四天王寺","历史很久的寺院，安静散步","景点","四天王寺"],["15:30","阿倍野 HARUKAS 购物","近铁百货、Q's MALL","购物","あべのハルカス"],["16:30","HARUKAS 300 看日落和夜景","300 米高的展望台，12月日落约16:50","约会","あべのハルカス 300"],["18:30","天王寺晚餐","烧肉或居酒屋","美食","天王寺 晚餐"],["21:00","整理行李","明天 11:00 前退房，搬去京都","休息","東方レンジデンスEbisu 大阪"]]},{"date":"12/22","week":"周二","city":"京都","title":"搬去京都 · 岚山竹林","emoji":"🎋","area":"四条 / 锦市场 / 岚山","stay":1,"ev":[["10:30","退房 東方レンジデンスEbisu","11:00 前退房，带好全部行李","住宿","東方レンジデンスEbisu 大阪"],["11:00","大阪 → 京都四条","京阪到祇园四条，或阪急到京都河原町，约1小时","交通","京都河原町駅"],["12:15","酒店寄存行李","The OneFive Kyoto Shijo 15:00 后才能入住，先寄存","住宿","The OneFive Kyoto Shijo"],["12:30","锦市场午餐","小吃一路吃过去","美食","錦市場"],["14:00","河原町 → 岚山","阪急在桂站换乘，约20–25分钟","交通","阪急嵐山駅"],["14:45","岚山竹林小径","下午人多，拍照要耐心","景点","嵯峨野竹林小径"],["15:30","天龙寺庭园","傍晚关门，注意时间","景点","天龍寺 京都"],["16:30","渡月桥看日落","12月日落约16:45","约会","渡月橋"],["17:30","回四条办理入住","住到 12/24 10:00 退房","住宿","The OneFive Kyoto Shijo"],["19:00","先斗町／鸭川晚餐","先斗町小巷，热门店建议预约","美食","先斗町"]]},{"date":"12/23","week":"周三","city":"京都","title":"伏见稻荷 · 清水寺 · 祇园","emoji":"⛩️","area":"伏见稻荷 / 清水寺 / 祇园","stay":1,"ev":[["07:30","伏见稻荷大社千本鸟居","早去人少；京阪祇园四条到伏见稻荷约10分钟","景点","伏見稲荷大社"],["09:45","前往清水寺","京阪到清水五条再步行，或者打车","交通","清水寺 京都"],["10:15","清水寺","寺庙景色和拍照","景点","清水寺 京都"],["11:30","二年坂与三年坂","八坂塔周边日式街道","景点","二年坂 京都"],["12:30","京都午餐","汤豆腐、乌冬或荞麦面","美食","清水寺 京都 午餐"],["14:00","八坂神社＋圆山公园","寺社参拜与散步","景点","八坂神社 京都"],["15:00","祇园与花见小路","漫步到祇园白川；尊重当地拍摄限制","景点","祇园白川"],["16:30","回酒店休息","走了一天，回去歇一会","休息","The OneFive Kyoto Shijo"],["18:30","京都晚餐","四条河原町一带","美食","四条河原町 晚餐"]]},{"date":"12/24","week":"周四","city":"大阪","title":"回大阪 · 圣诞平安夜","emoji":"🎄","area":"难波 / 心斋桥 / 御堂筋","stay":2,"ev":[["09:30","退房 The OneFive Kyoto Shijo","10:00 前退房","住宿","The OneFive Kyoto Shijo"],["10:00","京都 → 大阪难波","京阪＋地铁，或阪急到梅田再换乘，约1小时","交通","難波駅"],["11:15","Rita Hotel Namba 寄存行李","15:00 后才能入住，先寄存","住宿","Rita Hotel Namba"],["11:45","黑门市场午餐","海鲜和小吃","美食","黒門市場"],["13:00","心斋桥购物","心斋桥筋、美国村","购物","心斎橋筋商店街"],["15:30","回酒店入住休息","换身衣服准备约会","住宿","Rita Hotel Namba"],["17:30","御堂筋圣诞灯饰","以当年官方活动为准","约会","御堂筋 大阪"],["19:00","圣诞特别晚餐","务必提前预约双人套餐","美食","難波 レストラン"]]},{"date":"12/25","week":"周五","city":"临空城","title":"最后购物 · 搬到机场旁","emoji":"🛍️","area":"难波 / 临空城","stay":3,"ev":[["10:30","退房 Rita Hotel Namba","11:00 前退房","住宿","Rita Hotel Namba"],["11:00","南海电铁去临空城","约40–50分钟；到奥特莱斯前先确认行李寄存","交通","りんくうタウン駅"],["12:00","临空城午餐","奥特莱斯附近餐厅","美食","Rinku Premium Outlets Restaurants"],["13:00","Rinku Premium Outlets 购物","运动品牌、礼品","购物","Rinku Premium Outlets"],["16:00","临空海滨散步","天气允许可以拍日落","景点","Rinku Marble Beach"],["17:30","机场附近酒店入住","⚠️ 这一晚还没订！建议住机场岛上，方便第二天 05:30 到 T2","住宿","Hotel Nikko Kansai Airport"],["20:00","收拾行李早睡","检查护照、登机、行李限额","休息","关西国际机场"]]},{"date":"12/26","week":"周六","city":"返程","title":"关西机场 → 香港","emoji":"✈️","area":"关西国际机场 T2","stay":null,"ev":[["05:00","起床、退房","以航司实际值机要求调整","住宿","关西国际机场"],["05:30","抵达关西机场 T2","从Aeroplaza搭机场免费接驳巴士到T2","交通","关西机场第二航站楼"],["08:00","飞机起飞","Peach：大阪 KIX → 香港 HKG","交通","关西国际机场"],["11:45","抵达香港","旅途结束 ❤️","休息","香港国际机场"]]}]};
+const PLANS = {"K":[{"date":"12/17","week":"周四","city":"大阪","title":"抵达大阪 · 好好休息","emoji":"🛬","area":"难波 / 惠美须町","stay":0,"ev":[["17:10","抵达关西国际机场 T2","入境、提取行李；预留约80–110分钟","交通","关西国际机场第二航站楼"],["18:50","机场 → 难波","T2接驳巴士到Aeroplaza；南海电铁到难波约45–55分钟，再按住处给的路线过去","交通","南海难波站"],["20:00","入住 東方レンジデンスEbisu","16:00 后可入住，住到 12/22 11:00 退房","住宿","東方レンジデンスEbisu 大阪"],["21:00","吃点东西，早点休息","第一晚不赶行程；道顿堀夜景放到 12/19","休息","東方レンジデンスEbisu 大阪"]]},{"date":"12/18","week":"周五","city":"大阪","title":"大阪城 · 天神桥筋 · 梅田","emoji":"🏯","area":"大阪城 / 天神桥筋 / 梅田","stay":0,"ev":[["10:45","睡够了再出发","10:00 以后起床；地铁惠美须町 → 堺筋本町 → 谷町四丁目","交通","大阪城公园"],["11:30","大阪城公园＋天守阁","拍天守阁外观和护城河，感兴趣再入内","景点","大阪城天守阁"],["13:30","天神桥筋商店街","午餐和当地小吃；从南森町往天满方向逛，不用走完整条","美食","天神橋筋商店街"],["16:15","梅田购物","LUCUA、阪急百货；从天满坐 JR 一站到大阪站","购物","LUCUA osaka"],["18:00","梅田晚餐","可以选居酒屋或烧肉","美食","梅田 烧肉"],["20:00","回酒店休息","还有体力可以顺路看新世界、通天阁夜景，累了就直接休息","休息","東方レンジデンスEbisu 大阪"]]},{"date":"12/19","week":"周六","city":"大阪","title":"难波八阪神社 · 黑门市场 · 道顿堀","emoji":"🐙","area":"难波 / 心斋桥 / 道顿堀","stay":0,"ev":[["10:15","难波八阪神社","狮子头神殿拍照，约30–45分钟","景点","難波八阪神社"],["11:30","黑门市场午餐","海鲜、玉子烧、水果边逛边吃，买之前看清价格","美食","黒門市場"],["14:00","心斋桥购物","心斋桥筋商店街，有时间再逛美国村","购物","心斎橋筋商店街"],["18:00","道顿堀夜景＋晚餐","固力果广告牌、戎桥、法善寺横丁；章鱼烧、大阪烧","约会","道頓堀"]]},{"date":"12/20","week":"周日","city":"奈良","title":"奈良小鹿 · 东大寺 · 春日大社","emoji":"🦌","area":"奈良公园 / 奈良町","stay":0,"ev":[["09:30","近铁大阪难波 → 奈良","近铁约40–50分钟；周日人多，早点出发","交通","近鉄奈良駅"],["10:30","奈良公园喂小鹿","请只喂专用鹿仙贝；注意野生鹿行为","景点","奈良公园"],["12:00","东大寺大佛殿","经典寺院参观","景点","東大寺 奈良"],["13:00","釜饭或荞麦面午餐","周末热门餐厅可能排队","美食","奈良公园 釜饭"],["14:00","春日大社","石灯笼参道；看体力决定要不要深入参观","景点","春日大社"],["15:15","奈良町咖啡与伴手礼","奈良町和东向商店街，散步休息","购物","奈良町"],["17:00","乘近铁返回大阪","晚餐可在难波解决","交通","近鉄奈良駅"]]},{"date":"12/21","week":"周一","city":"京都","title":"清水寺 · 二三年坂 · 祇园","emoji":"🏮","area":"清水寺 / 二年坂 / 祇园","stay":0,"ev":[["08:45","大阪 → 京都东山","当天往返，行李留在大阪酒店；可坐京阪到清水五条或祇园四条再步行，班次看当天地图","交通","清水寺 京都"],["10:15","清水寺","清水舞台和拍照；上坡路多，穿好走的鞋","景点","清水寺 京都"],["11:30","三年坂、二年坂＋午餐","老街小店、甜点；汤豆腐、乌冬或荞麦面","景点","二年坂 京都"],["13:00","八坂塔、宁宁之道","京都代表性街景，慢慢散步拍照","景点","八坂の塔 京都"],["15:00","八坂神社","寺社参拜，旁边就是圆山公园","景点","八坂神社 京都"],["15:45","祇园与花见小路","私人小路禁止拍照，请看现场告示","景点","花見小路 京都"],["17:30","返回大阪","晚上仍住大阪，晚餐在难波或酒店附近解决","交通","恵美須町駅 大阪"],["21:00","整理行李","明天 11:00 前退房，搬去京都","休息","東方レンジデンスEbisu 大阪"]]},{"date":"12/22","week":"周二","city":"京都","title":"岚山竹林 · 入住京都","emoji":"🎋","area":"岚山 / 四条","stay":1,"ev":[["09:00","退房 東方レンジデンスEbisu","最晚 11:00 前退房，带好全部行李","住宿","東方レンジデンスEbisu 大阪"],["09:30","大阪 → 京都四条","京阪到祇园四条，或阪急到京都河原町，约1小时","交通","京都河原町駅"],["11:00","酒店寄存行李","The OneFive Kyoto Shijo 15:00 后才能入住，先问能否寄存","住宿","The OneFive Kyoto Shijo"],["11:15","河原町 → 岚山","阪急在桂站换乘，约20–25分钟","交通","阪急嵐山駅"],["12:10","岚山午餐","渡月桥附近吃","美食","嵐山 京都 午餐"],["13:00","岚山竹林小径","下午人多，拍照要耐心","景点","嵯峨野竹林小径"],["13:45","天龙寺庭园","从竹林走过去很近","景点","天龍寺 京都"],["15:00","渡月桥＋岚山商店街","沿河散步、买小吃；想看日落可以多待一会，12月日落约16:45","约会","渡月橋"],["17:30","入住京都酒店","The OneFive Kyoto Shijo，住到 12/24 10:00 退房","住宿","The OneFive Kyoto Shijo"],["19:00","酒店附近晚餐","四条一带随意吃，先斗町留到明天","美食","四条烏丸 晚餐"]]},{"date":"12/23","week":"周三","city":"京都","title":"伏见稻荷 · 锦市场 · 先斗町","emoji":"🦊","area":"伏见稻荷 / 锦市场 / 河原町","stay":1,"ev":[["09:15","出发去伏见稻荷","京阪祇园四条到伏见稻荷约10分钟","交通","伏見稲荷駅"],["10:00","伏见稻荷大社千本鸟居","不用登完整座山，约1–1.5小时","景点","伏見稲荷大社"],["12:30","锦市场午餐","小吃一路吃过去","美食","錦市場"],["14:00","寺町商店街","特色小店、礼物采购","购物","寺町京極商店街"],["15:15","新京极、四条河原町","药妆、逛街，累了找咖啡店休息","购物","新京極商店街"],["18:00","先斗町晚餐＋鸭川散步","热门店建议预约；晚上河边冷，注意保暖","约会","先斗町"]]},{"date":"12/24","week":"周四","city":"大阪","title":"回大阪 · 圣诞平安夜","emoji":"🎄","area":"难波 / 中之岛 / 御堂筋","stay":2,"ev":[["09:30","退房 The OneFive Kyoto Shijo","10:00 前退房","住宿","The OneFive Kyoto Shijo"],["10:00","京都 → 大阪难波","京阪＋地铁，或阪急到梅田再换乘，约1小时","交通","難波駅"],["11:15","Rita Hotel Namba 寄存行李","15:00 后才能入住，先寄存","住宿","Rita Hotel Namba"],["12:00","难波午餐","酒店附近轻松吃","美食","難波 ランチ"],["13:00","难波 Parks 自由逛街","购物、咖啡，不排景点","购物","なんばパークス"],["15:00","回酒店入住休息","换身衣服准备约会","住宿","Rita Hotel Namba"],["17:15","中之岛圣诞灯饰","以当年官方活动和亮灯时间为准","约会","中之島公園 大阪"],["19:00","情侣圣诞晚餐","务必提前预约双人套餐","美食","難波 レストラン"],["20:30","御堂筋灯饰散步","吃完慢慢走回酒店","约会","御堂筋 大阪"]]},{"date":"12/25","week":"周五","city":"临空城","title":"最后购物 · 搬到机场旁","emoji":"🛍️","area":"难波 / 临空城","stay":3,"ev":[["10:30","退房 Rita Hotel Namba","11:00 前退房","住宿","Rita Hotel Namba"],["11:00","南海电铁去临空城","约40–50分钟；到奥特莱斯前先确认行李寄存","交通","りんくうタウン駅"],["12:00","临空城午餐","奥特莱斯附近餐厅","美食","Rinku Premium Outlets Restaurants"],["13:00","Rinku Premium Outlets 购物","运动品牌、礼品","购物","Rinku Premium Outlets"],["16:00","临空海滨散步","天气允许可以拍日落","景点","Rinku Marble Beach"],["17:30","机场附近酒店入住","⚠️ 这一晚还没订！建议住机场岛上，方便第二天 05:30 到 T2","住宿","Hotel Nikko Kansai Airport"],["20:00","收拾行李早睡","检查护照、登机、行李限额","休息","关西国际机场"]]},{"date":"12/26","week":"周六","city":"返程","title":"关西机场 → 香港","emoji":"✈️","area":"关西国际机场 T2","stay":null,"ev":[["05:00","起床、退房","以航司实际值机要求调整","住宿","关西国际机场"],["05:30","抵达关西机场 T2","从Aeroplaza搭机场免费接驳巴士到T2","交通","关西机场第二航站楼"],["08:00","飞机起飞","Peach：大阪 KIX → 香港 HKG","交通","关西国际机场"],["11:45","抵达香港","旅途结束 ❤️","休息","香港国际机场"]]}]};
 const HOTELS = [{"n":"東方レンジデンスEbisu","city":"大阪","in":"12/17 16:00","out":"12/22 11:00","nights":5,"q":"東方レンジデンスEbisu 大阪"},{"n":"The OneFive Kyoto Shijo","city":"京都","in":"12/22 15:00","out":"12/24 10:00","nights":2,"q":"The OneFive Kyoto Shijo"},{"n":"Rita Hotel Namba","city":"大阪","in":"12/24 15:00","out":"12/25 11:00","nights":1,"q":"Rita Hotel Namba"},{"n":"还没订（建议住关西机场附近）","city":"关西机场","in":"12/25","out":"12/26 清晨","nights":1,"q":"関西国際空港 ホテル","todo":true}];
 
 const CITY = {
@@ -485,11 +486,10 @@ const X_CATS = [
   {k:'shop',n:'购物',i:'🛍️',c:'var(--sakura)'},
   {k:'misc',n:'其他',i:'✨',c:'var(--ink2)'}
 ];
-const DEF_BUDGET = {K:[9000, 13000, 10000, 22000, 12000, 12000, 12000, 19000, 13000, 5000]};
+const DEF_BUDGET = {K:[9000, 13000, 12000, 10000, 12000, 12000, 12000, 19000, 13000, 5000]};
 const DEF_CHECK = [
   ['预订','确认往返机票已出票',0],['预订','已订：東方レンジデンスEbisu（12/17–12/22）',1],['预订','已订：The OneFive Kyoto Shijo（12/22–12/24）',1],
   ['预订','已订：Rita Hotel Namba（12/24–12/25）',1],['预订','预订 12/25 关西机场附近酒店（还没订！）',0],['预订','预订 12/24 圣诞晚餐',0],
-  ['预订','预约 12/20 神户牛晚餐',0],
   ['证件','护照有效期，填好 Visit Japan Web',0],['证件','买旅行保险',0],['证件','信用卡开通境外支付，换少量日元现金',0],
   ['行李','外套、围巾、手套（关西 12 月约 1–12°C）',0],['行李','转换插头（日本是两扁脚 100V）',0],['行李','充电宝随身带，不能托运',0],
   ['行李','手机 eSIM 或流量卡',0],['行李','手机钱包加 Suica / ICOCA',0],['行李','下载离线地图',0],['行李','好走的鞋',0]
@@ -585,6 +585,29 @@ function now(){
 const autoDay = () => { const p=now(); return p.phase==='during' ? p.idx : p.phase==='after' ? 9 : 0; };
 const curDay = () => ui.day ?? autoDay();
 
+/* ---------- itinerary v2 (2026-12-18) ----------
+   Days that were ticked or edited are stored whole on the phone, so they would hide the
+   new itinerary. Move them over once: keep ticks and self-added items, use the new plan. */
+const PLAN_V = 2, PLAN_V2_DAYS = [0,1,2,3,4,5,6,7];
+const OLD_BUDGET = [9000, 13000, 10000, 22000, 12000, 12000, 12000, 19000, 13000, 5000];
+function upgradePlan(o){
+  if ((o.pv||1) >= PLAN_V) return false;
+  o.DAYS = o.DAYS || {};
+  PLAN_V2_DAYS.forEach(i=>{
+    const k = 'K-'+i, old = o.DAYS[k];
+    if (!Array.isArray(old)) return;
+    const ticked = new Set(old.filter(e=>e.done).map(e=>e.title));
+    const own = old.filter(e=>String(e.id).startsWith('u'));
+    const list = PLANS.K[i].ev.map((e,j)=>({id:k+'-'+j, time:e[0], title:e[1], note:e[2], category:e[3], place:e[4], done:ticked.has(e[1])}));
+    if (own.length || list.some(e=>e.done)) o.DAYS[k] = [...list, ...own].sort((a,b)=>a.time.localeCompare(b.time));
+    else delete o.DAYS[k];
+  });
+  if (Array.isArray(o.CHECK)) o.CHECK = o.CHECK.filter(c=>c.t!=='预约 12/20 神户牛晚餐');
+  if (String(o.S?.budgets?.K)===String(OLD_BUDGET)) o.S.budgets.K = [...DEF_BUDGET.K];
+  o.pv = PLAN_V;
+  return true;
+}
+
 /* ---------- writes ---------- */
 /* Everything lives on this phone. Each piece carries a timestamp (TS) and deleted
    expenses leave a tombstone (TOMB), so two phones can swap a sync code and merge:
@@ -605,7 +628,7 @@ function drop(path){
   saveLocal();
 }
 function saveLocal(){
-  try { localStorage.setItem(LS_DATA, JSON.stringify({S, DAYS, CHECK, EXP, TS, TOMB, lastSync})); saveOk = true; }
+  try { localStorage.setItem(LS_DATA, JSON.stringify({pv:PLAN_V, S, DAYS, CHECK, EXP, TS, TOMB, lastSync})); saveOk = true; }
   catch(e){ saveOk = false; toast('这台手机没能保存，记得用「同步」把数据发出去备份'); }
   renderSync();
 }
@@ -616,7 +639,7 @@ const SYNC_PREFIX = 'JPTRIP1:';
 const b64 = buf => { let s=''; const a=new Uint8Array(buf); for (let i=0;i<a.length;i+=0x8000) s+=String.fromCharCode.apply(null,a.subarray(i,i+0x8000)); return btoa(s); };
 const unb64 = s => Uint8Array.from(atob(s), c=>c.charCodeAt(0));
 async function makeCode(){
-  const json = JSON.stringify({v:1, S, DAYS, CHECK, EXP, TS, TOMB});
+  const json = JSON.stringify({v:1, pv:PLAN_V, S, DAYS, CHECK, EXP, TS, TOMB});
   if (window.CompressionStream){
     try {
       const buf = await new Response(new Blob([json]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer();
@@ -639,6 +662,7 @@ async function readCode(text){
   return o;
 }
 function mergeIn(o){
+  upgradePlan(o);
   let changed = 0;
   if ((o.TS.settings||0) > TS.settings){ S = mergeSettings(o.S); TS.settings = o.TS.settings; changed++; }
   if ((o.TS.checklist||0) > TS.checklist && Array.isArray(o.CHECK)){ CHECK = o.CHECK; TS.checklist = o.TS.checklist; changed++; }
@@ -992,9 +1016,12 @@ setInterval(()=>{ renderHome(); }, 60000);
 (function load(){
   const o = lsGet(LS_DATA);
   if (o){
+    if ((o.pv||1) < PLAN_V) lsSet(LS_DATA+'-v1', o); // keep one copy of the old itinerary data
+    const upgraded = upgradePlan(o);
     S = mergeSettings(o.S); DAYS = o.DAYS || {}; CHECK = Array.isArray(o.CHECK) ? o.CHECK : null;
     EXP = Array.isArray(o.EXP) ? o.EXP : []; TS = Object.assign({settings:0,checklist:0,days:{}}, o.TS||{}); TOMB = o.TOMB || {}; lastSync = o.lastSync || 0;
     if (CHECK && !CHECK.some(c=>String(c.id).startsWith('k'))){ CHECK = [...DEF_CHECK.map(c=>({...c})), ...CHECK.filter(c=>String(c.id).startsWith('u'))]; TS.checklist = Date.now(); saveLocal(); }
+    if (upgraded) saveLocal();
   }
   render();
 })();
